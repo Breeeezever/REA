@@ -1,0 +1,111 @@
+name: Sync upstream (anchored)
+
+on:
+  schedule:
+    - cron: "38 15 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-upstream-anchored
+  cancel-in-progress: false
+
+env:
+  UPSTREAM: "morluto/rea"
+  UPSTREAM_BRANCH: "main"
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Prepare exact checkout
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config core.autocrlf false
+          # Preserve committed bytes even when upstream attributes request normalization.
+          printf '* -text\n' > "$(git rev-parse --git-path info/attributes)"
+          git checkout-index --all --force
+          git diff --exit-code
+          git diff --cached --exit-code
+
+      - name: Backup anchor (tag current state)
+        run: |
+          set -euo pipefail
+          TAG="backup/$(date -u +%Y-%m-%d)"
+          if git show-ref --verify --quiet "refs/tags/$TAG"; then
+            echo "Anchor $TAG already exists, skip."
+          else
+            git tag "$TAG" HEAD
+            git push origin "refs/tags/$TAG"
+            echo "Anchor created: $TAG -> $(git rev-parse HEAD)"
+          fi
+
+      - name: Guard checks
+        run: |
+          set -euo pipefail
+          git remote add upstream "https://github.com/$UPSTREAM.git"
+          git fetch --no-tags upstream "$UPSTREAM_BRANCH"
+          if ! git merge-base HEAD "upstream/$UPSTREAM_BRANCH" >/dev/null; then
+            echo "::error::No common ancestor - upstream history may have been rewritten."
+            exit 1
+          fi
+          BEFORE=$(git ls-tree -r --name-only HEAD | wc -l)
+          AFTER=$(git ls-tree -r --name-only "upstream/$UPSTREAM_BRANCH" | wc -l)
+          echo "File count: $BEFORE -> $AFTER"
+          if [ "$BEFORE" -gt 5 ] && [ "$AFTER" -lt $((BEFORE * 30 / 100)) ]; then
+            echo "::error::File count dropped sharply $BEFORE -> $AFTER."
+            exit 1
+          fi
+
+      - name: Merge upstream (merge-only, workflows frozen)
+        run: |
+          set -euo pipefail
+          PRE=$(git rev-parse HEAD)
+          UPSTREAM_REF="upstream/$UPSTREAM_BRANCH"
+          if git merge-base --is-ancestor "$UPSTREAM_REF" HEAD; then
+            echo "Already up to date with upstream."
+            exit 0
+          fi
+          # Keep the merge uncommitted until the entire workflow tree is restored.
+          if git merge --no-commit --no-ff --no-edit "$UPSTREAM_REF"; then
+            :
+          else
+            MERGE_STATUS=$?
+            if ! git rev-parse -q --verify MERGE_HEAD >/dev/null; then
+              echo "::error::Merge failed before conflict resolution (exit $MERGE_STATUS)."
+              exit "$MERGE_STATUS"
+            fi
+            CONFLICTS=$(git diff --name-only --diff-filter=U)
+            NON_WF=$(printf '%s\n' "$CONFLICTS" | grep -v '^\.github/workflows/' || true)
+            if [ -z "$CONFLICTS" ] || [ -n "$NON_WF" ]; then
+              echo "::error::Non-workflow merge failure, manual handling needed: $NON_WF"
+              exit "$MERGE_STATUS"
+            fi
+          fi
+          # Clear conflicted entries, then restore the complete pre-merge tree.
+          git rm --quiet -r --force --ignore-unmatch -- .github/workflows
+          git restore --source="$PRE" --staged --worktree -- .github/workflows
+          if [ -n "$(git ls-files --unmerged)" ]; then
+            echo "::error::Unresolved merge conflicts remain."
+            exit 1
+          fi
+          if ! git diff --cached --quiet "$PRE" -- .github/workflows; then
+            echo "::error::Workflow freeze failed."
+            exit 1
+          fi
+          git commit --no-edit
+          git diff --exit-code "$PRE" HEAD -- .github/workflows
+          git push origin HEAD:refs/heads/main
