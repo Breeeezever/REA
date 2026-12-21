@@ -187,7 +187,7 @@ msgstr "N0zoM1z0 · 2026 ഒക്ടോബർ 10"
 #: website/public/blog/index.html:326
 #: website/public/blog/reverse-engineering-models/index.html:977
 #: website/public/blog/touhou-reconstruction/index.html:1141
-#: website/public/contributors/index.html:2758
+#: website/public/contributors/index.html:2898
 #: website/public/examples/dino-lab/index.html:534
 #: website/public/faq/index.html:801
 #: website/public/first-investigation/index.html:596
@@ -3389,7 +3389,7 @@ msgctxt "page:contributors/index.html"
 msgid "Find a contributor"
 msgstr "ഒരു സംഭാവകനെ കണ്ടെത്തുക"
 
-#: website/public/contributors/index.html:2717
+#: website/public/contributors/index.html:2857
 msgctxt "page:contributors/index.html"
 msgid "No matching contributors. Try another username."
 msgstr "പൊരുത്തപ്പെടുന്ന സംഭാവകർ ഇല്ല. മറ്റൊരു യൂസർനെയിം പരീക്ഷിക്കുക."
@@ -3412,7 +3412,7 @@ msgctxt "page:contributors/index.html"
 msgid "GitHub username"
 msgstr "GitHub യൂസർനെയിം"
 
-#: website/public/contributors/index.html:2758
+#: website/public/contributors/index.html:2898
 msgctxt "page:contributors/index.html"
 msgid "Back to top"
 msgstr "മുകളിലേക്ക് മടങ്ങുക"
@@ -13998,19 +13998,19 @@ msgstr ""
 "വിവർത്തനം അപ്ഡേറ്റ് ചെയ്തുകൊണ്ടിരിക്കുന്നു. തൽക്കാലം ഈ പേജ് ഇംഗ്ലീഷിൽ "
 "വായിക്കുക."
 
-#: website/public/assets/aegis-demo.js:22
+#: website/public/assets/aegis-demo.js:18
 #, python-brace-format
 msgctxt "runtime"
 msgid "{start}–{end} seconds"
 msgstr "{start}–{end} സെക്കൻഡ്"
 
-#: website/public/assets/aegis-demo.js:29
+#: website/public/assets/aegis-demo.js:24
 #, python-brace-format
 msgctxt "runtime"
 msgid "{seconds} seconds, time block {block}"
 msgstr "{seconds} സെക്കൻഡ്, ടൈം ബ്ലോക്ക് {block}"
 
-#: website/public/assets/aegis-demo.js:35
+#: website/public/assets/aegis-demo.js:28
 msgctxt "runtime"
 msgid ""
 "Interactive calculation is unavailable in this browser. The example shows "
@@ -14019,12 +14019,12 @@ msgstr ""
 "ഈ ബ്രൗസറിൽ ഇന്ററാക്ടീവ് കണക്കുകൂട്ടൽ ലഭ്യമല്ല. ഉദാഹരണം 59 സെക്കൻഡിലെ കോഡ് "
 "കാണിക്കുന്നു."
 
-#: website/public/assets/aegis-demo.js:62
+#: website/public/assets/aegis-demo.js:83
 msgctxt "runtime"
 msgid "Checking…"
 msgstr "പരിശോധിക്കുന്നു…"
 
-#: website/public/assets/aegis-demo.js:76
+#: website/public/assets/aegis-demo.js:99
 #, python-brace-format
 msgctxt "runtime"
 msgid ""
@@ -14034,7 +14034,7 @@ msgstr ""
 "{total}-ൽ {passed} പരിശോധനകൾ വിജയിച്ചു (ആറ് റഫറൻസ് കേസുകൾ, ആറ്, എട്ട് "
 "അക്കങ്ങളിൽ)."
 
-#: website/public/assets/aegis-demo.js:81
+#: website/public/assets/aegis-demo.js:107
 msgctxt "runtime"
 msgid "Could not run the reference checks. Try again."
 msgstr "റഫറൻസ് പരിശോധനകൾ റൺ ചെയ്യാനായില്ല. വീണ്ടും ശ്രമിക്കുക."
@@ -14045,65 +14045,64 @@ msgctxt "runtime"
 msgid "Contributors: {count}"
 msgstr "സംഭാവകർ: {count}"
 
-#: website/public/assets/dino-demo.js:75
+#: website/public/assets/dino-demo.js:79
 #, python-brace-format
 msgctxt "runtime"
 msgid "Distance {distance}"
 msgstr "ദൂരം {distance}"
 
-#: website/public/assets/dino-demo.js:85
+#: website/public/assets/dino-demo.js:89
 msgctxt "runtime"
 msgid "Hit a cactus. Try another speed."
 msgstr "കള്ളിമുൾച്ചെടിയിൽ തട്ടി. മറ്റൊരു വേഗത പരീക്ഷിക്കൂ."
 
-#: website/public/assets/dino-demo.js:85
+#: website/public/assets/dino-demo.js:89
 msgctxt "runtime"
 msgid "Space or Jump ↑"
 msgstr "Space അല്ലെങ്കിൽ ചാടുക ↑"
 
-#: website/public/assets/dino-demo.js:95
+#: website/public/assets/dino-demo.js:105
 msgctxt "runtime"
 msgid "Play again"
 msgstr "വീണ്ടും കളിക്കുക"
 
-#: website/public/assets/dino-demo.js:95
-#: website/public/assets/dino-demo.js:109
+#: website/public/assets/dino-demo.js:106
 msgctxt "runtime"
 msgid "Play"
 msgstr "പ്ലേ"
 
-#: website/public/assets/dino-demo.js:110
+#: website/public/assets/dino-demo.js:127
 msgctxt "runtime"
 msgid "Press Play, then jump over the cactus."
 msgstr "പ്ലേ അമർത്തുക, എന്നിട്ട് കള്ളിമുൾച്ചെടിക്ക് മുകളിലൂടെ ചാടുക."
 
-#: website/public/assets/dino-demo.js:145
+#: website/public/assets/dino-demo.js:162
 msgctxt "runtime"
 msgid "Hit a cactus. Press Play again, or change the speed and restart."
 msgstr ""
 "കള്ളിമുൾച്ചെടിയിൽ തട്ടി. വീണ്ടും പ്ലേ അമർത്തുക, അല്ലെങ്കിൽ വേഗത മാറ്റി "
 "വീണ്ടും തുടങ്ങുക."
 
-#: website/public/assets/dino-demo.js:169
+#: website/public/assets/dino-demo.js:103
 msgctxt "runtime"
 msgid "Pause"
 msgstr "പോസ്"
 
-#: website/public/assets/dino-demo.js:170
+#: website/public/assets/dino-demo.js:187
 msgctxt "runtime"
 msgid "Running. Space or Jump clears a cactus."
 msgstr ""
 "ഓടിക്കൊണ്ടിരിക്കുന്നു. Space അല്ലെങ്കിൽ ചാടുക അമർത്തിയാൽ കള്ളിമുൾച്ചെടി "
 "കടക്കാം."
 
-#: website/public/assets/dino-demo.js:181
-#: website/public/assets/dino-demo.js:217
-#: website/public/assets/dino-demo.js:222
+#: website/public/assets/dino-demo.js:198
+#: website/public/assets/dino-demo.js:239
+#: website/public/assets/dino-demo.js:244
 msgctxt "runtime"
 msgid "Paused. Press Play to continue."
 msgstr "നിർത്തിവെച്ചു. തുടരാൻ പ്ലേ അമർത്തുക."
 
-#: website/public/assets/dino-demo.js:201
+#: website/public/assets/dino-demo.js:219
 #, python-brace-format
 msgctxt "runtime"
 msgid "Fixed speed: {speed}. Space or Jump clears a cactus."
@@ -14111,24 +14110,24 @@ msgstr ""
 "സ്ഥിര വേഗത: {speed}. Space അല്ലെങ്കിൽ ചാടുക അമർത്തിയാൽ കള്ളിമുൾച്ചെടി "
 "കടക്കാം."
 
-#: website/public/assets/dino-demo.js:204
+#: website/public/assets/dino-demo.js:222
 #, python-brace-format
 msgctxt "runtime"
 msgid "Fixed speed: {speed}. Press Play to try it."
 msgstr "സ്ഥിര വേഗത: {speed}. പരീക്ഷിക്കാൻ പ്ലേ അമർത്തുക."
 
-#: website/public/assets/dino-demo.js:213
+#: website/public/assets/dino-demo.js:233
 msgctxt "runtime"
 msgid "Recovered rule: start at 6, then increase toward 13."
 msgstr "കണ്ടെത്തിയ നിയമം: 6-ൽ തുടങ്ങി, 13 വരെ കൂടുന്നു."
 
-#: website/public/assets/dino-demo.js:214
+#: website/public/assets/dino-demo.js:234
 #, python-brace-format
 msgctxt "runtime"
 msgid "Fixed speed: {speed}."
 msgstr "സ്ഥിര വേഗത: {speed}."
 
-#: website/public/assets/dino-demo.js:247
+#: website/public/assets/dino-demo.js:280
 msgctxt "runtime"
 msgid ""
 "Replayed the recovered rule. All four values match the controlled original-"
@@ -14138,7 +14137,7 @@ msgstr ""
 "റൗണ്ട് ചെയ്യുമ്പോൾ നാല് മൂല്യങ്ങളും നിയന്ത്രിത ഒറിജിനൽ-ഗെയിം പരിശോധനയുമായി "
 "യോജിക്കുന്നു."
 
-#: website/public/assets/dino-demo.js:250
+#: website/public/assets/dino-demo.js:283
 msgctxt "runtime"
 msgid ""
 "The replay differs from the recorded original-game values. Compare the speed"
@@ -15543,7 +15542,7 @@ msgstr ""
 #: website/public/blog/index.html:300
 #: website/public/blog/reverse-engineering-models/index.html:951
 #: website/public/blog/touhou-reconstruction/index.html:1115
-#: website/public/contributors/index.html:2732
+#: website/public/contributors/index.html:2872
 #: website/public/examples/dino-lab/index.html:508
 #: website/public/faq/index.html:775
 #: website/public/first-investigation/index.html:570
@@ -15575,7 +15574,7 @@ msgstr ""
 #: website/public/blog/index.html:303
 #: website/public/blog/reverse-engineering-models/index.html:954
 #: website/public/blog/touhou-reconstruction/index.html:1118
-#: website/public/contributors/index.html:2735
+#: website/public/contributors/index.html:2875
 #: website/public/examples/dino-lab/index.html:511
 #: website/public/faq/index.html:778
 #: website/public/first-investigation/index.html:573
@@ -15604,7 +15603,7 @@ msgstr "ഉൽപ്പന്നം"
 #: website/public/blog/index.html:305
 #: website/public/blog/reverse-engineering-models/index.html:956
 #: website/public/blog/touhou-reconstruction/index.html:1120
-#: website/public/contributors/index.html:2737
+#: website/public/contributors/index.html:2877
 #: website/public/examples/dino-lab/index.html:513
 #: website/public/faq/index.html:780
 #: website/public/first-investigation/index.html:575
@@ -15634,7 +15633,7 @@ msgstr "{ph0}തുടങ്ങാം{ph1}"
 #: website/public/blog/index.html:306
 #: website/public/blog/reverse-engineering-models/index.html:957
 #: website/public/blog/touhou-reconstruction/index.html:1121
-#: website/public/contributors/index.html:2738
+#: website/public/contributors/index.html:2878
 #: website/public/examples/dino-lab/index.html:514
 #: website/public/faq/index.html:781
 #: website/public/first-investigation/index.html:576
@@ -15664,7 +15663,7 @@ msgstr "{ph0}ഗൈഡുകൾ{ph1}"
 #: website/public/blog/index.html:307
 #: website/public/blog/reverse-engineering-models/index.html:958
 #: website/public/blog/touhou-reconstruction/index.html:1122
-#: website/public/contributors/index.html:2739
+#: website/public/contributors/index.html:2879
 #: website/public/examples/dino-lab/index.html:515
 #: website/public/faq/index.html:782
 #: website/public/first-investigation/index.html:577
@@ -15694,7 +15693,7 @@ msgstr "{ph0}ഉദാഹരണങ്ങൾ{ph1}"
 #: website/public/blog/index.html:309
 #: website/public/blog/reverse-engineering-models/index.html:960
 #: website/public/blog/touhou-reconstruction/index.html:1124
-#: website/public/contributors/index.html:2741
+#: website/public/contributors/index.html:2881
 #: website/public/examples/dino-lab/index.html:517
 #: website/public/faq/index.html:784
 #: website/public/first-investigation/index.html:579
@@ -15722,7 +15721,7 @@ msgstr "{ph0}ഡോക്യുമെന്റേഷൻ{ph1}"
 #: website/public/blog/index.html:313
 #: website/public/blog/reverse-engineering-models/index.html:964
 #: website/public/blog/touhou-reconstruction/index.html:1128
-#: website/public/contributors/index.html:2745
+#: website/public/contributors/index.html:2885
 #: website/public/examples/dino-lab/index.html:521
 #: website/public/faq/index.html:788
 #: website/public/first-investigation/index.html:583
@@ -15751,7 +15750,7 @@ msgstr "കമ്മ്യൂണിറ്റി"
 #: website/public/blog/index.html:317
 #: website/public/blog/reverse-engineering-models/index.html:968
 #: website/public/blog/touhou-reconstruction/index.html:1132
-#: website/public/contributors/index.html:2749
+#: website/public/contributors/index.html:2889
 #: website/public/examples/dino-lab/index.html:525
 #: website/public/faq/index.html:792
 #: website/public/first-investigation/index.html:587
@@ -15781,7 +15780,7 @@ msgstr "{ph0}X{ph1}"
 #: website/public/blog/index.html:318
 #: website/public/blog/reverse-engineering-models/index.html:969
 #: website/public/blog/touhou-reconstruction/index.html:1133
-#: website/public/contributors/index.html:2750
+#: website/public/contributors/index.html:2890
 #: website/public/examples/dino-lab/index.html:526
 #: website/public/faq/index.html:793
 #: website/public/first-investigation/index.html:588
@@ -15811,7 +15810,7 @@ msgstr "{ph0}സംഭാവകർ{ph1}"
 #: website/public/blog/index.html:322
 #: website/public/blog/reverse-engineering-models/index.html:973
 #: website/public/blog/touhou-reconstruction/index.html:1137
-#: website/public/contributors/index.html:2754
+#: website/public/contributors/index.html:2894
 #: website/public/examples/dino-lab/index.html:530
 #: website/public/faq/index.html:797
 #: website/public/first-investigation/index.html:592
@@ -18691,22 +18690,22 @@ msgctxt "runtime"
 msgid "On this page"
 msgstr ""
 
-#: website/public/assets/guide-search.js:13
+#: website/public/assets/guide-search.js:20
 msgctxt "runtime"
 msgid "Search guides"
 msgstr "ഗൈഡുകളിൽ തിരയുക"
 
-#: website/public/assets/guide-search.js:74
+#: website/public/assets/guide-search.js:85
 msgctxt "runtime"
 msgid "No matching guides"
 msgstr "പൊരുത്തപ്പെടുന്ന ഗൈഡുകളില്ല"
 
-#: website/public/assets/guide-search.js:79
+#: website/public/assets/guide-search.js:89
 msgctxt "runtime"
 msgid "Guide search unavailable"
 msgstr "ഗൈഡുകളിൽ തിരയാൻ കഴിയില്ല"
 
-#: website/public/assets/guide-search.js:70
+#: website/public/assets/guide-search.js:80
 #, python-brace-format
 msgctxt "runtime"
 msgid "Results ({count})"
