@@ -115,7 +115,10 @@ no-overwrite CLI delivery. It checks the target and project files for changes.
   that `analyze_function` still returns that function's assembly, callers,
   callees, references and basic blocks unchanged, marks pseudocode, native API
   and p-code value flow unavailable with the decompiler's reason, and that
-  cancellation still ends the request. It also injects read-ahead workers and
+  cancellation still ends the request. It checks that only a payload-exhaustion
+  diagnostic names the payload setting, that the unstructured `PTRSUB`
+  diagnostic names the Ghidra defect, and that any other diagnostic is reported
+  without added recovery. It also injects read-ahead workers and
   checks that the carrying request decompiles its own function without waiting
   for workers to start; that workers match the queued work and none start for a
   single function; that a queued function is decompiled by its own request; that
@@ -192,9 +195,11 @@ callback fixture also proves that an unresolved targetless flow is not silently
 promoted to a direct callee. Every target runs in a separate owned project and
 must leave no process, socket, project, or runtime root after close.
 
-`relative-switch-signed.S` covers signed halfword offsets, the CBZ zero-entry
-route, and selector biases of 0, 2 and 10 in the AArch64 jump-table lane. The
-nonzero biases exercise overlapping and disjoint typed label/index ranges. REA
+`relative-switch-signed.S` models the AOSP RenderScript dispatch reported in
+[issue #487](https://github.com/morluto/rea/issues/487#issuecomment-6087737312).
+The AArch64 jump-table lane checks signed halfword offsets, the CBZ zero-entry
+route, and selector biases of 0, 2 and 10. The nonzero biases exercise
+overlapping and disjoint typed label/index ranges. REA
 retains Ghidra's typed labels when the compared selector has an earlier register
 definition; additional labels remain unknown until their relationship to the
 typed switch selector can be proved. The oracle rejects extra numeric labels
